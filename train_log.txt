@@ -1,0 +1,129 @@
+Device: cpu
+Alphabet (66 characters):  "#'(),-.01234589:ABCDEFGHIJKLMNOPRSTUVWYabcdefghijklmnopqrstuvwxy
+Prepared 300 train / 300 validation lines in 1s
+Model parameters: 1,180,035
+Epoch  1/2  loss 10.195  val CER 100.0%  (31s)
+   true: It was a splendid interpretation of the
+   read: 
+   saved -> hand_model.pt
+Epoch  2/2  loss 3.329  val CER 100.0%  (30s)
+   true: It was a splendid interpretation of the
+   read: 
+Done. Best validation CER: 100.0%
+Device: cpu
+Alphabet (79 characters):  !"#&'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+Prepared 6482 train / 976 validation lines in 7s
+Model parameters: 1,183,376
+Epoch  1/30  loss 5.559  val CER 100.0%  (501s)
+   true: It was a splendid interpretation of the
+   read: 
+   saved -> hand_model.pt
+Epoch  2/30  loss 3.176  val CER 100.0%  (481s)
+   true: It was a splendid interpretation of the
+   read: 
+Epoch  3/30  loss 2.820  val CER 80.0%  (474s)
+   true: It was a splendid interpretation of the
+   read: f    i  
+   saved -> hand_model.pt
+Epoch  4/30  loss 1.736  val CER 38.9%  (518s)
+   true: It was a splendid interpretation of the
+   read: s ses e slendid inlespetitieve of thet
+   saved -> hand_model.pt
+Epoch  5/30  loss 0.984  val CER 21.4%  (516s)
+   true: It was a splendid interpretation of the
+   read:  was a gplendid inteypsetation of that
+   saved -> hand_model.pt
+Epoch  6/30  loss 0.724  val CER 17.8%  (523s)
+   true: It was a splendid interpretation of the
+   read: tt was a splendid intengietaition of that
+   saved -> hand_model.pt
+Epoch  7/30  loss 0.596  val CER 13.8%  (516s)
+   true: It was a splendid interpretation of the
+   read: T was a splendid intergnetaition of that
+   saved -> hand_model.pt
+Epoch  8/30  loss 0.515  val CER 13.3%  (559s)
+   true: It was a splendid interpretation of the
+   read: H was a aplendid inkexpretaition of that
+   saved -> hand_model.pt
+Epoch  9/30  loss 0.455  val CER 16.1%  (530s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interpretation of thet
+Epoch 10/30  loss 0.405  val CER 10.7%  (525s)
+   true: It was a splendid interpretation of the
+   read: Tt was a splendid intergretaition of that
+   saved -> hand_model.pt
+Epoch 11/30  loss 0.365  val CER 11.3%  (482s)
+   true: It was a splendid interpretation of the
+   read: Tt was a splendid interpictation of that
+Epoch 12/30  loss 0.327  val CER 10.4%  (434s)
+   true: It was a splendid interpretation of the
+   read: Te was a splendid intespretation of thet
+   saved -> hand_model.pt
+Epoch 13/30  loss 0.300  val CER 10.3%  (433s)
+   true: It was a splendid interpretation of the
+   read: Ih was a splerndid interprietation of thet
+   saved -> hand_model.pt
+Epoch 14/30  loss 0.270  val CER 9.6%  (433s)
+   true: It was a splendid interpretation of the
+   read: Th was a splendid interprietaition of that
+   saved -> hand_model.pt
+Epoch 15/30  loss 0.247  val CER 9.4%  (432s)
+   true: It was a splendid interpretation of the
+   read: Th was a splendid interpretation of that
+   saved -> hand_model.pt
+Epoch 16/30  loss 0.225  val CER 8.3%  (433s)
+   true: It was a splendid interpretation of the
+   read: TE was a splendid interpictation of that
+   saved -> hand_model.pt
+Epoch 17/30  loss 0.200  val CER 8.7%  (432s)
+   true: It was a splendid interpretation of the
+   read: Th was a splendid interpretation of that
+Epoch 18/30  loss 0.182  val CER 7.9%  (433s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 19/30  loss 0.160  val CER 7.6%  (435s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 20/30  loss 0.143  val CER 7.4%  (433s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of thet
+   saved -> hand_model.pt
+Epoch 21/30  loss 0.127  val CER 7.5%  (432s)
+   true: It was a splendid interpretation of the
+   read: Ih was a splendid interpretation of that
+Epoch 22/30  loss 0.114  val CER 7.3%  (434s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 23/30  loss 0.101  val CER 7.0%  (430s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 24/30  loss 0.091  val CER 7.0%  (424s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+Epoch 25/30  loss 0.082  val CER 7.0%  (426s)
+   true: It was a splendid interpretation of the
+   read: Ih was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 26/30  loss 0.075  val CER 7.0%  (425s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 27/30  loss 0.070  val CER 6.9%  (427s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 28/30  loss 0.066  val CER 6.9%  (426s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+   saved -> hand_model.pt
+Epoch 29/30  loss 0.065  val CER 6.9%  (427s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interprietation of that
+Epoch 30/30  loss 0.064  val CER 6.9%  (426s)
+   true: It was a splendid interpretation of the
+   read: It was a splendid interpietation of that
+Done. Best validation CER: 6.9%
