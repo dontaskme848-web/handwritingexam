@@ -1,0 +1,113 @@
+Total lines in the pile: 10373
+
+============================================================
+SPLIT 50-25-25:  train 5186  |  validation 2593  |  test 2594
+============================================================
+Device: cpu
+Alphabet (79 characters):  !"#&'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+Prepared 5186 train / 2593 validation lines in 7s
+Model parameters: 1,183,376
+Epoch  1/10  loss 6.080  val CER 100.0%  (429s)
+   true: at Wandsworth . A passenger described this individual
+   read: 
+   saved -> model_50_25_25.pt
+Epoch  2/10  loss 2.915  val CER 77.9%  (449s)
+   true: at Wandsworth . A passenger described this individual
+   read:  t  t  t  t th t it
+   saved -> model_50_25_25.pt
+Epoch  3/10  loss 1.706  val CER 34.5%  (448s)
+   true: at Wandsworth . A passenger described this individual
+   read: at landyioyh . f pusenger deslrihed this iniiinal
+   saved -> model_50_25_25.pt
+Epoch  4/10  loss 0.939  val CER 22.5%  (456s)
+   true: at Wandsworth . A passenger described this individual
+   read: at Wandyuor h . I pasenger describe this ingiidial
+   saved -> model_50_25_25.pt
+Epoch  5/10  loss 0.696  val CER 18.6%  (466s)
+   true: at Wandsworth . A passenger described this individual
+   read: at bandsworh . A passenger describe this ingiiual
+   saved -> model_50_25_25.pt
+Epoch  6/10  loss 0.564  val CER 14.6%  (453s)
+   true: at Wandsworth . A passenger described this individual
+   read: at Wandsworh . A passenger described this ingiridual
+   saved -> model_50_25_25.pt
+Epoch  7/10  loss 0.481  val CER 13.1%  (418s)
+   true: at Wandsworth . A passenger described this individual
+   read: at Wandsworh . A pasenger described this ingiridral
+   saved -> model_50_25_25.pt
+Epoch  8/10  loss 0.414  val CER 11.8%  (420s)
+   true: at Wandsworth . A passenger described this individual
+   read: at Wandsworh . A passenger described this ingiridral
+   saved -> model_50_25_25.pt
+Epoch  9/10  loss 0.370  val CER 11.4%  (402s)
+   true: at Wandsworth . A passenger described this individual
+   read: at Wandsworh . A passenger described this ingiridval
+   saved -> model_50_25_25.pt
+Epoch 10/10  loss 0.349  val CER 11.3%  (388s)
+   true: at Wandsworth . A passenger described this individual
+   read: at Wandsworh . A passenger described this ingiridval
+   saved -> model_50_25_25.pt
+Done. Best validation CER: 11.3%
+TEST CER for 50-25-25: 11.7%   (training took 72 min)
+   true: through empty space . " Thank you , " the Rev.
+   read: through erphy space . " Thank yon , " the Rer.
+
+============================================================
+SPLIT 70-15-15:  train 7261  |  validation 1555  |  test 1557
+============================================================
+Device: cpu
+Alphabet (79 characters):  !"#&'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+Prepared 7261 train / 1555 validation lines in 11s
+Model parameters: 1,183,376
+Epoch  1/10  loss 5.009  val CER 100.0%  (545s)
+   true: individuals in the West . Some may ask : Is
+   read: 
+   saved -> model_70_15_15.pt
+Epoch  2/10  loss 2.602  val CER 61.3%  (537s)
+   true: individuals in the West . Some may ask : Is
+   read: idiil  te hd . e  at . s
+   saved -> model_70_15_15.pt
+Epoch  3/10  loss 1.156  val CER 24.4%  (540s)
+   true: individuals in the West . Some may ask : Is
+   read: indiiduale in the weat . Beme may ast . Is
+   saved -> model_70_15_15.pt
+Epoch  4/10  loss 0.704  val CER 17.8%  (544s)
+   true: individuals in the West . Some may ask : Is
+   read: indiliduale in the West . Bame way ask . Is
+   saved -> model_70_15_15.pt
+Epoch  5/10  loss 0.550  val CER 13.8%  (541s)
+   true: individuals in the West . Some may ask : Is
+   read: indiniduale in the Weat . Bee may ask . Is
+   saved -> model_70_15_15.pt
+Epoch  6/10  loss 0.457  val CER 12.0%  (552s)
+   true: individuals in the West . Some may ask : Is
+   read: indiliduale in the Weat . Bemne may ask . 2s
+   saved -> model_70_15_15.pt
+Epoch  7/10  loss 0.388  val CER 10.9%  (574s)
+   true: individuals in the West . Some may ask : Is
+   read: indiniduals in the Weat . Bame may ast : Is
+   saved -> model_70_15_15.pt
+Epoch  8/10  loss 0.334  val CER 10.3%  (552s)
+   true: individuals in the West . Some may ask : Is
+   read: indiniduals in the West . Bame may ast . Is
+   saved -> model_70_15_15.pt
+Epoch  9/10  loss 0.297  val CER 9.6%  (555s)
+   true: individuals in the West . Some may ask : Is
+   read: indiniduals in the Weat . Same may ast . Is
+   saved -> model_70_15_15.pt
+Epoch 10/10  loss 0.278  val CER 9.6%  (555s)
+   true: individuals in the West . Some may ask : Is
+   read: indiniduals in the Weat . Same may ast . Is
+   saved -> model_70_15_15.pt
+Done. Best validation CER: 9.6%
+TEST CER for 70-15-15: 9.6%   (training took 92 min)
+   true: 1913 soon after I had come , and he organized the Mission
+   read: ials soon atter I had come , and he orgarired the Mission
+
+============================================================
+SPLIT 80-10-10:  train 8298  |  validation 1037  |  test 1038
+============================================================
+Device: cpu
+Alphabet (79 characters):  !"#&'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+Prepared 8298 train / 1037 validation lines in 19s
+Model parameters: 1,183,376
