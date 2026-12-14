@@ -6,6 +6,10 @@ A handwriting recognition model **built and trained from scratch** (no pretraine
 page photo → clean the page → cut into lines → CNN → BiLSTM → CTC → text
 ```
 
+## Try it online
+
+**https://dontaskme848-web.github.io/handwritingexam/**: open a photo of a handwritten page and the model reads it. It runs fully in the browser (the `docs/` folder), using the same model converted to ONNX with `export_onnx.py`.
+
 ## Results
 
 | Test | Character Error Rate (CER) | ≈ Characters correct |

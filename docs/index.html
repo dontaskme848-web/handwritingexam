@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwriting Recognition</title>
+<style>
+  :root { --bg:#1e1e1e; --side:#252526; --panel:#2d2d2d; --text:#e6e6e6; --muted:#9a9a9a; --accent:#3a7bd5; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,sans-serif; display:flex; min-height:100vh; }
+  aside { width:240px; background:var(--side); padding:20px 18px; display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+  aside h1 { font-size:20px; margin:0 0 14px; line-height:1.25; }
+  button { background:var(--accent); color:#fff; border:0; padding:10px 12px; font:600 14px inherit; font-family:inherit; text-align:left; cursor:pointer; border-radius:3px; }
+  button:hover { background:#2f66b3; }
+  button:disabled { opacity:.45; cursor:default; }
+  #status { color:var(--accent); font-size:13px; min-height:36px; margin-top:6px; }
+  .info { margin-top:auto; color:var(--muted); font-size:12px; line-height:1.5; }
+  .info a { color:var(--muted); }
+  main { flex:1; padding:8px 28px 28px; min-width:0; }
+  h2 { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:18px 0 6px; }
+  #drop { background:var(--panel); min-height:220px; display:flex; align-items:center; justify-content:center; color:var(--muted); border:2px dashed transparent; cursor:pointer; padding:8px; }
+  #drop.over { border-color:var(--accent); }
+  #drop img { max-width:100%; max-height:340px; display:block; }
+  textarea { width:100%; min-height:240px; background:var(--panel); color:var(--text); border:0; padding:10px; font:15px Consolas,monospace; resize:vertical; }
+  #lines { display:flex; flex-direction:column; gap:4px; }
+  #lines canvas { background:#fff; max-width:100%; height:auto; align-self:flex-start; }
+  details summary { cursor:pointer; color:var(--muted); font-size:13px; margin-top:16px; }
+  @media (max-width:700px) { body { flex-direction:column; } aside { width:auto; } .info { margin-top:12px; } main { padding:8px 16px 24px; } }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Handwriting<br>Recognition</h1>
+  <button id="openBtn" disabled>Open image</button>
+  <button id="saveBtn" disabled>Save text</button>
+  <button id="copyBtn" disabled>Copy text</button>
+  <div id="status">Loading model…</div>
+  <div class="info">
+    Model: CRNN (CNN + BiLSTM + CTC)<br>
+    Trained from scratch on IAM-line<br>
+    Runs fully in your browser. Pictures are not uploaded.<br>
+    <a href="https://github.com/dontaskme848-web/handwritingexam">Source code</a>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</aside>
+<main>
+  <h2>INPUT IMAGE</h2>
+  <div id="drop">Click or drop a photo of a handwritten page or line here</div>
+  <h2>MODEL READ (YOU CAN EDIT IT)</h2>
+  <textarea id="result" spellcheck="false" placeholder="The text will show here"></textarea>
+  <details>
+    <summary>Lines the model found (<span id="nLines">0</span>)</summary>
+    <div id="lines"></div>
+  </details>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="ocr.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const status = (t) => ($("status").textContent = t);
+let session, chars, busy = false;
+
+ort.env.wasm.numThreads = 1;
+ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+
+(async () => {
+  try {
+    chars = await (await fetch("chars.json")).json();
+    session = await ort.InferenceSession.create("hand_model.onnx", { executionProviders: ["wasm"] });
+    $("openBtn").disabled = false;
+    status("Ready. Open an image.");
+  } catch (e) {
+    status("Could not load the model: " + e.message);
+  }
+})();
+
+function drawGray(img) {
+  const c = document.createElement("canvas");
+  c.width = img.w; c.height = img.h;
+  const ctx = c.getContext("2d"), id = ctx.createImageData(img.w, img.h);
+  for (let i = 0; i < img.data.length; i++) {
+    const v = img.data[i];
+    id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255;
+  }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+
+async function handle(file) {
+  if (!file || !session || busy) return;
+  busy = true; $("openBtn").disabled = true;
+  try {
+    status("Reading picture…");
+    const bmp = await createImageBitmap(file);
+    const c = document.createElement("canvas");
+    c.width = bmp.width; c.height = bmp.height;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0);
+    $("drop").innerHTML = "";
+    const prev = new Image(); prev.src = c.toDataURL("image/jpeg", 0.85); $("drop").appendChild(prev);
+
+    const rgba = ctx.getImageData(0, 0, c.width, c.height).data;
+    const gray = OCR.rgbaToGray(rgba, c.width, c.height);
+    $("result").value = "";
+    status("Finding lines…");
+    await new Promise((r) => setTimeout(r, 30));
+    const t0 = performance.now();
+    const res = await OCR.readPage(ort, session, chars, gray, (i, n) => status(`Reading line ${i} of ${n}…`));
+    $("result").value = res.text;
+    $("lines").innerHTML = "";
+    res.lines.forEach((l) => $("lines").appendChild(drawGray(l)));
+    $("nLines").textContent = res.lines.length;
+    const n = Math.max(1, res.lines.length);
+    status(`Done: ${n} line${n > 1 ? "s" : ""} in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    $("saveBtn").disabled = $("copyBtn").disabled = false;
+  } catch (e) {
+    status("Error: " + e.message);
+  }
+  busy = false; $("openBtn").disabled = false;
+}
+
+$("openBtn").onclick = () => $("file").click();
+$("drop").onclick = () => $("file").click();
+$("file").onchange = (e) => { handle(e.target.files[0]); e.target.value = ""; };
+["dragover", "dragenter"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", (e) => handle(e.dataTransfer.files[0]));
+document.addEventListener("paste", (e) => { const f = [...e.clipboardData.files][0]; if (f) handle(f); });
+
+$("saveBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("result").value], { type: "text/plain" }));
+  a.download = "handwriting.txt"; a.click();
+};
+$("copyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText($("result").value); status("Copied."); }
+  catch { $("result").select(); document.execCommand("copy"); status("Copied."); }
+};
+</script>
+</body>
+</html>
