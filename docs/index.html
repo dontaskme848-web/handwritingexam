@@ -23,6 +23,8 @@
   #drop img { max-width:100%; max-height:340px; display:block; }
   textarea { width:100%; min-height:240px; background:var(--panel); color:var(--text); border:0; padding:10px; font:15px Consolas,monospace; resize:vertical; }
   #lines { display:flex; flex-direction:column; gap:4px; }
+  #truth { background:var(--panel); padding:10px; font:15px Consolas,monospace; min-height:40px; white-space:pre-wrap; }
+  #score { color:var(--muted); font-size:13px; margin-top:6px; min-height:18px; }
   #lines canvas { background:#fff; max-width:100%; height:auto; align-self:flex-start; }
   details summary { cursor:pointer; color:var(--muted); font-size:13px; margin-top:16px; }
   @media (max-width:700px) { body { flex-direction:column; } aside { width:auto; } .info { margin-top:12px; } main { padding:8px 16px 24px; } }
@@ -32,6 +34,7 @@
 <aside>
   <h1>Handwriting<br>Recognition</h1>
   <button id="openBtn" disabled>Open image</button>
+  <button id="randBtn" disabled>Random test sample</button>
   <button id="saveBtn" disabled>Save text</button>
   <button id="copyBtn" disabled>Copy text</button>
   <div id="status">Loading model…</div>
@@ -48,6 +51,9 @@
   <div id="drop">Click or drop a photo of a handwritten page or line here</div>
   <h2>MODEL READ (YOU CAN EDIT IT)</h2>
   <textarea id="result" spellcheck="false" placeholder="The text will show here"></textarea>
+  <h2>REAL TEXT (TEST SAMPLES ONLY)</h2>
+  <div id="truth">-</div>
+  <div id="score"></div>
   <details>
     <summary>Lines the model found (<span id="nLines">0</span>)</summary>
     <div id="lines"></div>
@@ -68,8 +74,8 @@ ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/di
   try {
     chars = await (await fetch("chars.json")).json();
     session = await ort.InferenceSession.create("hand_model.onnx", { executionProviders: ["wasm"] });
-    $("openBtn").disabled = false;
-    status("Ready. Open an image.");
+    $("openBtn").disabled = $("randBtn").disabled = false;
+    status("Ready. Open an image or try a random test sample.");
   } catch (e) {
     status("Could not load the model: " + e.message);
   }
@@ -87,12 +93,62 @@ function drawGray(img) {
   return c;
 }
 
+// Edit distance: how many letters to add, remove or change to turn a into b
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function setBusy(on) {
+  busy = on;
+  $("openBtn").disabled = $("randBtn").disabled = on;
+}
+
 async function handle(file) {
   if (!file || !session || busy) return;
-  busy = true; $("openBtn").disabled = true;
+  setBusy(true);
   try {
     status("Reading picture…");
-    const bmp = await createImageBitmap(file);
+    await run(await createImageBitmap(file), null);
+  } catch (e) {
+    status("Error: " + e.message);
+  }
+  setBusy(false);
+}
+
+// Random test sample: a line from the IAM test set the model never saw
+// (same as "Random test sample" in demo.py). Fetched from Hugging Face.
+const TEST_SIZE = 2915;
+const ROWS_API = "https://datasets-server.huggingface.co/rows?dataset=Teklia/IAM-line&config=default&split=test&length=1&offset=";
+
+async function randomSample() {
+  if (!session || busy) return;
+  setBusy(true);
+  try {
+    const i = Math.floor(Math.random() * TEST_SIZE);
+    status(`Loading test line #${i}…`);
+    const r = await fetch(ROWS_API + i);
+    if (!r.ok) throw new Error("dataset server said " + r.status);
+    const row = (await r.json()).rows[0].row;
+    const img = await fetch(row.image.src);
+    if (!img.ok) throw new Error("image download failed (" + img.status + ")");
+    await run(await createImageBitmap(await img.blob()), row.text, i);
+  } catch (e) {
+    status("Could not load a test sample: " + e.message);
+  }
+  setBusy(false);
+}
+
+// truth = the real text (test samples only); a test sample is one line,
+// so it is read as one line, like demo.py does
+async function run(bmp, truth, index) {
+  {
     const c = document.createElement("canvas");
     c.width = bmp.width; c.height = bmp.height;
     const ctx = c.getContext("2d");
@@ -104,24 +160,30 @@ async function handle(file) {
     const rgba = ctx.getImageData(0, 0, c.width, c.height).data;
     const gray = OCR.rgbaToGray(rgba, c.width, c.height);
     $("result").value = "";
-    status("Finding lines…");
+    $("truth").textContent = truth ?? "-";
+    $("score").textContent = "";
+    status(truth ? "Reading the line…" : "Finding lines…");
     await new Promise((r) => setTimeout(r, 30));
     const t0 = performance.now();
-    const res = await OCR.readPage(ort, session, chars, gray, (i, n) => status(`Reading line ${i} of ${n}…`));
+    const res = truth
+      ? { text: OCR.tidy(await OCR.readLine(ort, session, chars, gray)), lines: [gray] }
+      : await OCR.readPage(ort, session, chars, gray, (i, n) => status(`Reading line ${i} of ${n}…`));
     $("result").value = res.text;
     $("lines").innerHTML = "";
     res.lines.forEach((l) => $("lines").appendChild(drawGray(l)));
     $("nLines").textContent = res.lines.length;
     const n = Math.max(1, res.lines.length);
     status(`Done: ${n} line${n > 1 ? "s" : ""} in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    if (truth) {
+      const cer = editDistance(res.text, truth) / Math.max(1, truth.length);
+      $("score").textContent = `Test line #${index} · CER ${(cer * 100).toFixed(1)}% · about ${Math.max(0, Math.round((1 - cer) * 100))}% of characters correct`;
+    }
     $("saveBtn").disabled = $("copyBtn").disabled = false;
-  } catch (e) {
-    status("Error: " + e.message);
   }
-  busy = false; $("openBtn").disabled = false;
 }
 
 $("openBtn").onclick = () => $("file").click();
+$("randBtn").onclick = randomSample;
 $("drop").onclick = () => $("file").click();
 $("file").onchange = (e) => { handle(e.target.files[0]); e.target.value = ""; };
 ["dragover", "dragenter"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));

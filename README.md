@@ -8,7 +8,7 @@ page photo → clean the page → cut into lines → CNN → BiLSTM → CTC → 
 
 ## Try it online
 
-**https://dontaskme848-web.github.io/handwritingexam/**: open a photo of a handwritten page and the model reads it. It runs fully in the browser (the `docs/` folder), using the same model converted to ONNX with `export_onnx.py`.
+**https://dontaskme848-web.github.io/handwritingexam/**: open a photo of a handwritten page and the model reads it. It runs fully in the browser (the `docs/` folder), using the same model converted to ONNX with `export_onnx.py`. **Random test sample** pulls a random line from the IAM test set (via the Hugging Face dataset API), reads it, and shows the real text and the CER.
 
 ## Results
 
