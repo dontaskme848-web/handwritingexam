@@ -40,6 +40,18 @@ railways helped move raw materials and finished
 
 The model has about 1.2M parameters, was trained for 30 epochs on the CPU, and has an 80-symbol output (79 characters + blank).
 
+## Train / validation / test splits
+
+To check how much the amount of training data matters, all 10,373 IAM lines were pooled and split three different ways. Each model was trained from scratch for 10 epochs and scored on its own held-out test lines (`train_splits.py`, full log in `splits_log.txt`).
+
+| Split (train-val-test) | Train lines | Test CER | Training time | Model file |
+|---|---|---|---|---|
+| 50-25-25 | ≈5,190 | 11.7% | 72 min | `model_50_25_25.pt` |
+| 70-15-15 | ≈7,260 | 9.6% | 92 min | `model_70_15_15.pt` |
+| **80-10-10** | **8,298** | **9.0%** | 103 min | `model_80_10_10.pt` |
+
+More training lines gave a lower error every time, and 80-10-10 was still improving at epoch 10. These runs used 10 epochs, so they are not directly comparable to `hand_model.pt` (30 epochs, 6.9% on the official validation set).
+
 ## Dataset
 
 [IAM-line](https://huggingface.co/datasets/Teklia/IAM-line) (`Teklia/IAM-line`), handwritten English lines from the IAM Handwriting Database:
@@ -56,6 +68,9 @@ The model has about 1.2M parameters, was trained for 30 epochs on the CPU, and h
 |---|---|
 | `model.py` | The CRNN model, page cleaning, line splitting, decoding |
 | `train.py` | Training script (CTC loss, AdamW, OneCycle) |
+| `train_splits.py` | Trains on 50-25-25, 70-15-15 and 80-10-10 splits and compares them |
+| `model_*_*_*.pt` | One trained model per split |
+| `splits_log.txt` | Log and results of the split experiment |
 | `demo.py` | Full demo app: open image, random test sample, save text |
 | `demo_simple.py` | Simple demo: open image only |
 | `hand_model.pt` | Trained weights (best validation CER 6.9%) |

@@ -111,3 +111,61 @@ Device: cpu
 Alphabet (79 characters):  !"#&'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
 Prepared 8298 train / 1037 validation lines in 19s
 Model parameters: 1,183,376
+Total lines in the pile: 10373
+
+============================================================
+SPLIT 80-10-10:  train 8298  |  validation 1037  |  test 1038
+============================================================
+Device: cpu
+Alphabet (79 characters):  !"#&'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+Prepared 8298 train / 1037 validation lines in 8s
+Model parameters: 1,183,376
+Epoch  1/10  loss 4.865  val CER 100.0%  (618s)
+   true: When , however , the Greeks did learn the art of making
+   read: 
+   saved -> model_80_10_10.pt
+Epoch  2/10  loss 2.382  val CER 48.6%  (636s)
+   true: When , however , the Greeks did learn the art of making
+   read: then erer the res id ten the at f tig
+   saved -> model_80_10_10.pt
+Epoch  3/10  loss 1.008  val CER 23.4%  (652s)
+   true: When , however , the Greeks did learn the art of making
+   read: When however the oreekes id teaon the art of making
+   saved -> model_80_10_10.pt
+Epoch  4/10  loss 0.657  val CER 16.4%  (645s)
+   true: When , however , the Greeks did learn the art of making
+   read: When however the Greekes did leann the ant of making
+   saved -> model_80_10_10.pt
+Epoch  5/10  loss 0.526  val CER 13.6%  (643s)
+   true: When , however , the Greeks did learn the art of making
+   read: When , however , the Greekes did learn the art of making
+   saved -> model_80_10_10.pt
+Epoch  6/10  loss 0.435  val CER 13.5%  (674s)
+   true: When , however , the Greeks did learn the art of making
+   read: When , however , the Greekes did learn the art of making
+   saved -> model_80_10_10.pt
+Epoch  7/10  loss 0.367  val CER 10.5%  (580s)
+   true: When , however , the Greeks did learn the art of making
+   read: When , however , the Greeks did learn the art of making
+   saved -> model_80_10_10.pt
+Epoch  8/10  loss 0.316  val CER 10.0%  (575s)
+   true: When , however , the Greeks did learn the art of making
+   read: When , however , the Greekes did learn the art of making
+   saved -> model_80_10_10.pt
+Epoch  9/10  loss 0.280  val CER 9.6%  (577s)
+   true: When , however , the Greeks did learn the art of making
+   read: When , however , the Greekes did learn the art of making
+   saved -> model_80_10_10.pt
+Epoch 10/10  loss 0.262  val CER 9.3%  (578s)
+   true: When , however , the Greeks did learn the art of making
+   read: When , however , the Greekes did learn the art of making
+   saved -> model_80_10_10.pt
+Done. Best validation CER: 9.3%
+TEST CER for 80-10-10: 9.0%   (training took 103 min)
+   true: Service matters . "
+   read: Cewice motters .
+
+RESULTS (lower test CER = better)
+split       train    val   test  test CER  minutes  model file
+------------------------------------------------------------------------
+80-10-10     8298   1037   1038      9.0%      103  model_80_10_10.pt
